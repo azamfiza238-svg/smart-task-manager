@@ -1,0 +1,18 @@
+{
+  "name": "smart-task-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A lightweight task manager with testable task utilities.",
+  "main": "app.js",
+  "scripts": {
+    "lint": "eslint app.js build.js test",
+    "build": "node build.js",
+    "test": "jest --runInBand"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^15.0.0",
+    "jest": "^29.7.0"
+  }
+}

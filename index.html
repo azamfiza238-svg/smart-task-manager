@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Taskflow — Smart Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+          <h1>Make room for <span>what matters.</span></h1>
+          <p class="subtitle">A little progress each day adds up to big results.</p>
+        </div>
+        <div class="date-card" aria-label="Today's date">
+          <span class="date-label">TODAY</span>
+          <time id="today-date"></time>
+        </div>
+      </header>
+
+      <section class="task-panel" aria-labelledby="tasks-heading">
+        <div class="panel-top">
+          <div>
+            <p class="eyebrow">YOUR LIST</p>
+            <h2 id="tasks-heading">Tasks</h2>
+          </div>
+          <label class="filter-control">
+            <span class="visually-hidden">Filter tasks</span>
+            <select id="task-filter">
+              <option value="all">All tasks</option>
+              <option value="active">To do</option>
+              <option value="completed">Completed</option>
+            </select>
+          </label>
+        </div>
+
+        <form id="task-form" class="task-form">
+          <label class="visually-hidden" for="task-title">New task</label>
+          <input
+            id="task-title"
+            name="title"
+            type="text"
+            maxlength="120"
+            placeholder="What needs to get done?"
+            autocomplete="off"
+            required
+          >
+          <button type="submit" class="add-button"><span aria-hidden="true">+</span> Add task</button>
+        </form>
+        <p id="form-message" class="form-message" aria-live="polite"></p>
+
+        <ul id="task-list" class="task-list" aria-label="Tasks"></ul>
+        <div id="empty-state" class="empty-state">
+          <span class="empty-icon" aria-hidden="true">✦</span>
+          <p id="empty-title">Your list is clear.</p>
+          <span id="empty-copy">Add a task above and get started.</span>
+        </div>
+
+        <footer class="list-footer">
+          <span id="task-count">0 tasks left</span>
+          <span id="task-summary">0 completed</span>
+        </footer>
+      </section>
+
+      <p class="page-note">Keep it simple. Focus on one thing at a time.</p>
+    </main>
+  </body>
+</html>
